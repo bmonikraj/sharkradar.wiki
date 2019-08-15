@@ -42,7 +42,7 @@ This step is partially dependent on the languages/frameworks(Node.js, php, flask
 
 ```
 def sendHealth(n):
-    """ Function to send health every seconds """
+    """ Function to send health every n seconds """
 
     import requests
     from multiprocessing import Process
