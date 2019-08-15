@@ -76,5 +76,3 @@ def sendHealth(n):
 backProc = Process(target=sendHealth, args=())
 backProc.start()
 ```
-
-https://github.com/bmonikraj/sharkradar/blob/165bdd22349d25fbb64cebdbaa3e7d92bef6b7a0/setup.py#L1
