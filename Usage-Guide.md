@@ -37,68 +37,67 @@ The sceond loop should be implemented to run as a background process along with 
 
 _Below is a example implementation of the above mentioned steps by a micro-service in **python**._
 
-`
-from flask import Flask
-import requests 
-import random
-import time
-from multiprocessing import Process
-from datetime import datetime
+
+`from flask import Flask`
+`import requests `
+`import random`
+`import time`
+`from multiprocessing import Process`
+`from datetime import datetime`
 
 
-app = Flask(__name__)
+`app = Flask(__name__)`
 
-SERVICE = "S1"
-INSTANCE = "I1"
-URL = "http://127.0.0.1:5000/health"
-HEALTH_INTERVAL = '30'
-print(SERVICE, INSTANCE)
+`SERVICE = "S1"`
+`INSTANCE = "I1"`
+`URL = "http://127.0.0.1:5000/health"`
+`HEALTH_INTERVAL = '30'`
+`print(SERVICE, INSTANCE)`
 
-@app.route("/", methods = ["GET"])
-def hii():
-	return "Hii I am service:{0} instance:{1}".format(SERVICE, INSTANCE)
+`@app.route("/", methods = ["GET"])`
+`def hii():`
+	`return "Hii I am service:{0} instance:{1}".format(SERVICE, INSTANCE)`
 
 
-def sendHealth():
-	MU = random.random()*100.0
-	CU = random.random()*100.0
-	NW = random.random()*100.0
-	RAR = random.random()*100.0
-	SR = random.random()*100.0
+`def sendHealth():`
+	`MU = random.random()*100.0`
+	`CU = random.random()*100.0`
+	`NW = random.random()*100.0`
+	`RAR = random.random()*100.0`
+	`SR = random.random()*100.0`
 
-	req_body = {}
-	req_body['ip'] = '127.0.0.1'
-	req_body['port'] = '21001'
-	req_body['service_name'] = SERVICE
-	req_body['status'] = 'up'
-	req_body['mem_usage'] = str(MU)
-	req_body['cpu_usage'] = str(CU)
-	req_body['nw_tput_bw_ratio'] =  str(NW)
-	req_body['req_active_ratio'] = str(RAR)
-	req_body['success_rate'] = str(SR)
-	req_body['health_interval'] = HEALTH_INTERVAL
+	`req_body = {}`
+	`req_body['ip'] = '127.0.0.1'`
+	`req_body['port'] = '21001'`
+	`req_body['service_name'] = SERVICE`
+	`req_body['status'] = 'up'`
+	`req_body['mem_usage'] = str(MU)`
+	`req_body['cpu_usage'] = str(CU)`
+	`req_body['nw_tput_bw_ratio'] =  str(NW)`
+	`req_body['req_active_ratio'] = str(RAR)`
+	`req_body['success_rate'] = str(SR)`
+	`req_body['health_interval'] = HEALTH_INTERVAL`
 
-	r = requests.put(url = URL , data = req_body)
+	`r = requests.put(url = URL , data = req_body)`
 
-	now = datetime.now()
-	current_time = now.strftime("%Y-%m-%d %H:%M:%S")
-	print("Sent health data at {0} for {1}:{2}".format(current_time, SERVICE, INSTANCE))
-	print(r.text)
+	`now = datetime.now()`
+	`current_time = now.strftime("%Y-%m-%d %H:%M:%S")`
+	`print("Sent health data at {0} for {1}:{2}".format(current_time, SERVICE, INSTANCE))`
+	`print(r.text)`
 
-def healthLoop():
+`def healthLoop():`
 
-	while True:
+	`while True:`
 
-		sendHealth()
+		`sendHealth()`
 
-		time.sleep(int(HEALTH_INTERVAL))
+		`time.sleep(int(HEALTH_INTERVAL))`
 		
-if __name__ == '__main__':
-	backProc = Process(target=healthLoop, args=())
-	backProc.start()
-	app.run(debug = True, host = "0.0.0.0", port = 21001)
-   
-`
+`if __name__ == '__main__':`
+	`backProc = Process(target=healthLoop, args=())`
+	`backProc.start()`
+	`app.run(debug = True, host = "0.0.0.0", port = 21001)`
+
 
 
    
