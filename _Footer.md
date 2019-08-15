@@ -1,1 +1,1 @@
-**Fork** and **Star** _sharkradar_ with :heart: 
+**Fork** and **Star** _sharkradar_ with :heart: Because this motivates us to provide better product for you :smile: 
