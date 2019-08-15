@@ -38,39 +38,38 @@ The sceond loop should be implemented to run as a background process along with 
 Below is a example implementation of the above mentioned steps by a micro-service in **python**.
 
 
-`def sendHealth(n):`
-    `""" Function to send health every seconds """`
+`
+def sendHealth(n):
+    """ Function to send health every seconds """
 
-    `import requests`
-    `from multiprocessing import Process`
+    import requests
+    from multiprocessing import Process
 
-    `#`
-    `#`
-    `# Fetch/compute the Mem usage in %, CPU usage %, Network throughput ratio in %`
-    `# Active Request ratio in %, Success rate of requests in % and save in variables`
-    `# mem, cpu, nwtp, arr, srr respectively (variable names can be as per your convenience)`
-    `#`
-    `#`
-    `req_body = {}`
-    `req_body['ip'] = '192.1.1.1'`
-    `req_body['port'] = '20001'`
-    `req_body['service_name'] = "service name"`
-    `req_body['status'] = 'up'``
-    `req_body['mem_usage'] = str(mem)`
-    `req_body['cpu_usage'] = str(cpu)`
-    `req_body['nw_tput_bw_ratio'] =  str(nwtp)`
-    `req_body['req_active_ratio'] = str(arr)`
-    `req_body['success_rate'] = str(srr)`
-    `req_body['health_interval'] = str(n)`
-    `r = requests.put(url = "URL of sharkradar" , data = req_body)`
-    `time.sleep(n)`
+    while True:
+        #
+        #
+        # Fetch/compute the Mem usage in %, CPU usage %, Network throughput ratio in %
+        # Active Request ratio in %, Success rate of requests in % and save in variables
+        # mem, cpu, nwtp, arr, srr respectively (variable names can be as per your convenience)
+        #
+        #
+        req_body = {}
+        req_body['ip'] = '192.1.1.1'
+        req_body['port'] = '20001'
+        req_body['service_name'] = "service name"
+        req_body['status'] = 'up'`
+        req_body['mem_usage'] = str(mem)
+        req_body['cpu_usage'] = str(cpu)
+        req_body['nw_tput_bw_ratio'] =  str(nwtp)
+        req_body['req_active_ratio'] = str(arr)
+        req_body['success_rate'] = str(srr)
+        req_body['health_interval'] = str(n)
+        r = requests.put(url = "URL of sharkradar" , data = req_body)
+        time.sleep(n)
 
-`def sendHealthLoop():`
-    `while True:`
-        `sendHealth(10)`
-
-`backProc = Process(target=sendHealthLoop, args=())`
-`backProc.start()`
+backProc = Process(target=sendHealth, args=())
+backProc.start()
+`
    
 
 
