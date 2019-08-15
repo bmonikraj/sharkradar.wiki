@@ -37,6 +37,7 @@ The sceond loop should be implemented to run as a background process along with 
 
 _Below is a example implementation of the above mentioned steps by a micro-service in **python**._
 
+`
 from flask import Flask
 import requests 
 import random
@@ -97,7 +98,7 @@ if __name__ == '__main__':
 	backProc.start()
 	app.run(debug = True, host = "0.0.0.0", port = 21001)
    
-
+`
 
 
    
