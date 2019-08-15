@@ -120,6 +120,55 @@ backGroundProc.start()
 
 2. **PHP**
 ```
+<?php
+    // $pid is the PID of child
+    $pid = pcntl_fork(); //create a child process
+    if ($pid == -1) {
+         die('Error while creating child process');
+    } else if ($pid) {
+         // Parent process
+    } else {
+         // Child process
+         while(true){
+   
+           // Fetch/compute the Mem usage in %, CPU usage %, Network throughput ratio in %
+           // Active Request ratio in %, Success rate of requests in % and save in variables, health_interval
+           // mem, cpu, nwtp, arr, srr, n respectively (variable names can be as per your convenience)
+
+           req_body = {}
+           req_body->ip = '192.1.1.1'
+           req_body->port = '20001'
+           req_body->service_name = "service name"
+           req_body->status = 'up'`
+           req_body->mem_usage = strval(mem)
+           req_body->cpu_usage = strval(cpu)
+           req_body->nw_tput_bw_ratio =  strval(nwtp)
+           req_body->req_active_ratio = strval(arr)
+           req_body->success_rate = strval(srr)
+           req_body->health_interval = strval(n)
+
+           $data = json_encode(req_body)
+
+
+           $url = 'URL of sharkradar';
+
+           // use key 'http' even if you send the request to https://...       
+          $options = array(
+           'http' => array(
+           'header'  => "Content-type: application/x-www-form-urlencoded\r\n",
+           'method'  => 'PUT',
+           'content' => http_build_query($data)
+          ));
+          $context  = stream_context_create($options);
+          $result = file_get_contents($url, false, $context);
+          if ($result === TRUE) { /* Handle error */ }
+          }
+          else{
+          }
+
+          sleep(n);//n is the health_interval
+     }
+?>
 ```
 
 3. **NodeJs**
@@ -132,12 +181,12 @@ setInterval(function(){
         req_body['port'] = '20001'
         req_body['service_name'] = "service name"
         req_body['status'] = 'up'`
-        req_body['mem_usage'] = str(mem)
-        req_body['cpu_usage'] = str(cpu)
-        req_body['nw_tput_bw_ratio'] =  str(nwtp)
-        req_body['req_active_ratio'] = str(arr)
-        req_body['success_rate'] = str(srr)
-        req_body['health_interval'] = str(n)
+        req_body['mem_usage'] = mem.toString()
+        req_body['cpu_usage'] = cpu.toString()
+        req_body['nw_tput_bw_ratio'] =  nwtp.toString()
+        req_body['req_active_ratio'] = arr.toString()
+        req_body['success_rate'] = srr.toString()
+        req_body['health_interval'] = n.toString()
         request.put({url:'URL of sharkradar', form: req_body}, function(err,response,body){ /* ... */ })
 }, n);
 ```
