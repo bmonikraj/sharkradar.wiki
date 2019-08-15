@@ -2,7 +2,7 @@
 
 After sharkradar python package is installed successfully, we need to perform the following two actions.
 1. Setting up sharkradar server.
-2. Setting up your clients (micro-services, APIs et) to interact with the sharkradar.
+2. Setting up your clients (micro-services, APIs etc) to interact with the sharkradar.
 
 **1. Setting up sharkradar server**
 
