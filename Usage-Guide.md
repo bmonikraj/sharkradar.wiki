@@ -9,7 +9,8 @@ After sharkradar python package is installed successfully, we need to perform th
 **1. Setting up sharkradar server**
 
 After sharkradar is installed using `pip install sharkradar`, run  the following command in a CLI.
-`sharkradar --bind=<IP-addr>:<port>`. e.g `sharkradar --bind=127.0.0.1:5000`.
+`sharkradar` for default usage.
+Run `sharkradar --help` for custom options, as per your convenience.
 
 This will make sharkradar available and listen to incoming requests at the specified _port_ and _ip_ as shown above.
 
