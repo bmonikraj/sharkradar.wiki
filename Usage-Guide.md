@@ -48,8 +48,26 @@ _So, basically there will be two infinite loops running for a micro-service now.
 
 * The sceond loop should be implemented to run as a **background process** along with the running main server loop of itself.
 
-Below is a example implementation of the above mentioned steps by a micro-service in **python**.
+* When your client make its first health API call to sharkradar , it gets itself registred with sharkradar and is available for _discovery_ provided that it send health report to sharkradar regularly.
 
+* _So, just keep sharkradar happy by sending it regular health report of your client :D._
+
+**2. discovery API**
+
+* This API can be used to fetch location of a client (ip and port) by `service name` which is registered with sharkradar.
+* The address given is for the best (selected by a weight based priority algorithm) client with the asked `service name`.
+
+e.g. `http://127.0.0.1:5000/discovery/<service_name>`
+
+OUTPUT: `{ip: "192.168.239.42", port: "8080"}`
+
+This step is partially dependent on the languages/frameworks(Node.js, php, flask etc) used for writing the micro-services and APIs.
+
+
+***
+### Implementation in Languages 
+
+1. **Python**
 ```
 def sendHealth(n):
     """ Function to send health every n seconds """
@@ -83,19 +101,16 @@ backGroundProc = Process(target=sendHealth, args=())
 backGroundProc.start()
 ```
 
-* When your client make its first health API call to sharkradar , it gets itself registred with sharkradar and is available for _discovery_ provided that it send health report to sharkradar regularly.
+2. **PHP**
+```
+```
 
-* _So, just keep sharkradar happy by sending it regular health report of your client :D._
+3. **NodeJs**
+```
+```
 
-**2. discovery API**
+4. **Java**
+```
+```
 
-* This API can be used to fetch location of a client (ip and port) by `service name` which is registered with sharkradar.
-* The address given is for the best (selected by a weight based priority algorithm) client with the asked `service name`.
-
-e.g. `http://127.0.0.1:5000/discovery/<service_name>`
-
-OUTPUT: `{ip: "192.168.239.42", port: "8080"}`
-
-***
-
-This step is partially dependent on the languages/frameworks(Node.js, php, flask etc) used for writing the micro-services and APIs.
+Have you implementated in any other languages? Feel free to mail us with the implementation, we will update the same here (and won't forget to give you credits :smile: )
