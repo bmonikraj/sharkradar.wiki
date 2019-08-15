@@ -13,7 +13,7 @@ This will make sharkradar available and listen to incoming requests at the speci
 
 **2. Setting up your clients (micro-services, APIs et) to interact with the sharkradar.**
 
-Your micro-services/APIs should have the flexibility implement a method to use _health API_ of sharkradar. Client should send a health report with _params_ to sharkradar at some decided frequency in every last report sent. If sharkradar doesn't receive the health report, after the threshold time provided by client in previous report, the client is removed from the list of registered services (_hence won't be considered for discovery_). 
+Your micro-services/APIs should have the flexibility implement a method to use _health API_ of sharkradar. Client(micro-services) should send a health report with _params_ to sharkradar at some decided frequency in every last report sent. If sharkradar doesn't receive the health report, after the threshold time provided by client in previous report, the client is removed from the list of registered services (_hence won't be considered for discovery_). 
 
 The health API requires a json object as its parameter which is a depicts different specifications of the micro-service/API . The json body should have the following key-values pair in it.
 
