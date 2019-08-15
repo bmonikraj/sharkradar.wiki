@@ -92,9 +92,9 @@ backGroundProc.start()
 * This API can be used to fetch location of a client (ip and port) by `service name` which is registered with sharkradar.
 * The address given is for the best (selected by a weight based priority algorithm) client with the asked `service name`.
 
-e.g. http://127.0.0.1:5000/<service_name>
+e.g. `http://127.0.0.1:5000/discovery/<service_name>`
 
-OUTPUT: {ip: "192.168.239.42", port: "8080"
+OUTPUT: `{ip: "192.168.239.42", port: "8080"}`
 
 ***
 
