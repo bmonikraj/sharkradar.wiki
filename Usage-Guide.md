@@ -124,6 +124,22 @@ backGroundProc.start()
 
 3. **NodeJs**
 ```
+""" Function to send health every n seconds """
+var request = require('request');
+setInterval(function(){ 
+        req_body = {}
+        req_body['ip'] = '192.1.1.1'
+        req_body['port'] = '20001'
+        req_body['service_name'] = "service name"
+        req_body['status'] = 'up'`
+        req_body['mem_usage'] = str(mem)
+        req_body['cpu_usage'] = str(cpu)
+        req_body['nw_tput_bw_ratio'] =  str(nwtp)
+        req_body['req_active_ratio'] = str(arr)
+        req_body['success_rate'] = str(srr)
+        req_body['health_interval'] = str(n)
+        request.put({url:'URL of sharkradar', form: req_body}, function(err,response,body){ /* ... */ })
+}, n);
 ```
 
 4. **Java**
