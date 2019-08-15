@@ -173,7 +173,7 @@ backGroundProc.start()
 
 3. **NodeJs**
 ```
-""" Function to send health every n seconds """
+/* Function to send health every n seconds */
 var request = require('request');
 setInterval(function(){ 
         req_body = {}
