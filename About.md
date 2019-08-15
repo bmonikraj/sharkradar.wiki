@@ -2,10 +2,10 @@ Sharkradar **is**
 
 * Service (RD) registry and discovery
 * HTTP based service
-* Compatible with any microservice
+* Compatible with any micro-service
 * Weighted priority discovery
 * Service which tells you the address of best instance of server which can handle your request
-* Can register/discover heterogenous instances (of microservices) and homogenous instances 
+* Can register/discover heterogeneous instances (of micro-services) and homogeneous instances 
 
 Sharkradar is **not**
 
