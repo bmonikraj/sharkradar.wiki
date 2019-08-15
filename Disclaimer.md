@@ -1,3 +1,3 @@
 Sharkradar is a _standalone_ application **for now**. Hence this is the only point of communication, if you are using sharkradar in your microservice architecture, accordingly. (Can be a single point of failure, too!)
 We are planning to release a distributed sharkradar version, in order to support High availablity accross more dynamic infrastructure. 
-Till then, we request you to make sure that Sharkradar is **reachable** and **highly available** during your deployment
+Till then, we request you to _**make sure**_ that Sharkradar is **reachable** and **highly available** during your deployment
