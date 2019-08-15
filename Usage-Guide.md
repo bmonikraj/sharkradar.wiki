@@ -13,15 +13,20 @@ This will make sharkradar available and listen to incoming requests at the speci
 
 **2. Setting up your clients (micro-services, APIs et) to interact with the sharkradar.**
 
-- Your micro-services/APIs should have the flexibility implement a method to use _health API_ of sharkradar.
+Each client is provided with two APIs of sharkradar, i.e   _health API_ (registry) and _discovery API_ (discovery).
 
-- Client(micro-services) should send a health report with _params_ to sharkradar at some decided frequency in every last report sent. 
+Usage and implementation of each API is completely described below.
 
-- If sharkradar doesn't receive the health report, after the threshold time provided by client in previous report, the client is removed from the list of registered services (_hence won't be considered for discovery_). 
+1. **health API**
+* Your client (micro-services/APIs) should have the flexibility to implement a method to use _health API_ of sharkradar. e.g sendHealth() (see example code implementation below.) 
 
-- The health API requires a json object as its parameter which is a depicts different specifications of the micro-service/API . The json body should have the following key-values pair in it.
+* Client should send a health report with required _params_ to sharkradar at some decided frequency/time-interval decided by the client itself.
 
-Following is a descrption of each _key_ of the parameter object
+* If sharkradar doesn't receive the health report before the threshold time-interval provided by client in previous report is crossed, the client is removed from the list of registered services (_hence won't be considered for discovery_). 
+
+* The health API requires a _json object as its input parameter_ which depicts different specifications of the micro-service/API . The json body should have the following key-values pair in it.
+
+Following is a descrption of each _key_ of the input parameter object
 * **ip** - ip address associated with micro-service
 * **port** - port associated with micro-service
 * **service_name** - unique name of the micro-service
@@ -33,16 +38,13 @@ Following is a descrption of each _key_ of the parameter object
 * **success_rate** - Fraction of requests successfully served in %
 * **health_interval** - The time interval in seconds specified by the micro-service at which it will send health report to service R/D continuously
 
-The micro-service should _run a infinite loop_ to call the health API of sharkradar at an interval of specified **health_interval**. If it fails to do so, it will automatically be deregistered by sharkradar and removed from list of registered services (_hence won't be considered for discovery_). 
+* The micro-service should _run an infinite loop_ to call the health API of sharkradar with required input json object at an interval of specified by **health_interval**. If it fails to do so, it will automatically be deregistered by sharkradar and removed from list of registered services (_hence won't be considered for discovery_). 
 
-So, basically there will be two infinite loops running for a micro-service now. First one is the running server itself and second one is the infinite loop running to send health report to sharkradar.
+_So, basically there will be two infinite loops running for a micro-service now. First one is the running server itself and second one is the infinite loop running to send health report to sharkradar._
 
-The sceond loop should be implemented to run as a background process along with the running main server loop of itself.
+* The sceond loop should be implemented to run as a **background process** along with the running main server loop of itself.
 
 Below is a example implementation of the above mentioned steps by a micro-service in **python**.
-
-
-This step is partially dependent on the languages/frameworks(Node.js, php, flask etc) used for writing the micro-services and APIs.
 
 ```
 def sendHealth(n):
@@ -73,6 +75,21 @@ def sendHealth(n):
         r = requests.put(url = "URL of sharkradar" , data = req_body)
         time.sleep(n)
 
-backProc = Process(target=sendHealth, args=())
-backProc.start()
+backGroundProc = Process(target=sendHealth, args=())
+backGroundProc.start()
 ```
+
+* When your client make its first health API call to sharkradar , it gets itself registred with sharkradar and is available for _discovery_ provided that it send health report to sharkradar regularly.
+
+* _So, just keep sharkradar happy by sending it regular health report of your client :D._
+
+**2. discovery API**
+
+* This API can be used to fetch location of a client (ip and port) by `service name` which is registered with sharkradar.
+* The address given is for the best (selected by a weight based priority algorithm) client with the asked `service name`.
+
+e.g. http://127.0.0.1:5000/<service_name>
+
+OUTPUT: {ip: "192.168.239.42", port: "8080"
+
+This step is partially dependent on the languages/frameworks(Node.js, php, flask etc) used for writing the micro-services and APIs.
