@@ -4,12 +4,16 @@ After sharkradar python package is installed successfully, we need to perform th
 1. Setting up sharkradar server.
 2. Setting up your clients (micro-services, APIs etc) to interact with the sharkradar.
 
+***
+
 **1. Setting up sharkradar server**
 
 After sharkradar is installed using `pip install sharkradar`, run  the following command in a CLI.
 `sharkradar --bind=<IP-addr>:<port>`. e.g `sharkradar --bind=127.0.0.1:5000`.
 
 This will make sharkradar available and listen to incoming requests at the specified _port_ and _ip_ as shown above.
+
+***
 
 **2. Setting up your clients (micro-services, APIs et) to interact with the sharkradar.**
 
@@ -91,5 +95,7 @@ backGroundProc.start()
 e.g. http://127.0.0.1:5000/<service_name>
 
 OUTPUT: {ip: "192.168.239.42", port: "8080"
+
+***
 
 This step is partially dependent on the languages/frameworks(Node.js, php, flask etc) used for writing the micro-services and APIs.
