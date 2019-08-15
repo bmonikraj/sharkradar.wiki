@@ -21,10 +21,19 @@ Each client is provided with two APIs of sharkradar, i.e   _health API_ (registr
 
 Usage and implementation of each API is completely described below.
 
-1. **health API**
+1. **health API** 
+
+**API ENDPOINT**: `<hostname or ip of sharkradar>:<port of sharkradar>/health`
+
+**METHOD**: `PUT`
+
+**INPUT**: (in request body) `A json object`. Keys and description are depicted below
+
+**OUTPUT**: `True | False`, denoting if request was successfully processed by sharkradar or not.
+
 * Your client (micro-services/APIs) should have the flexibility to implement a method to use _health API_ of sharkradar. e.g sendHealth() (see example code implementation below.) 
 
-* Client should send a health report with required _params_ to sharkradar at some decided frequency/time-interval decided by the client itself.
+* Client should send a health report with required _params_ to sharkradar at some decided frequency/time-interval decided by the client itself. Request type is **"PUT"**
 
 * If sharkradar doesn't receive the health report before the threshold time-interval provided by client in previous report is crossed, the client is removed from the list of registered services (_hence won't be considered for discovery_). 
 
@@ -53,6 +62,14 @@ _So, basically there will be two infinite loops running for a micro-service now.
 * _So, just keep sharkradar happy by sending it regular health report of your client :D._
 
 **2. discovery API**
+
+**API ENDPOINT**: `<hostname or ip of sharkradar>:<port of sharkradar>/discovery/<service_name>`
+
+**METHOD**: `GET`
+
+**INPUT**: (in path) `service_name` whose ip and port is desired.
+
+**OUTPUT**: `A json object` constiting of _ip and port_ of desired _service name_, e.g {ip: "192.168.233.33", port:"9090"}
 
 * This API can be used to fetch location of a client (ip and port) by `service name` which is registered with sharkradar.
 * The address given is for the best (selected by a weight based priority algorithm) client with the asked `service name`.
