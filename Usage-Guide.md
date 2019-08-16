@@ -77,7 +77,7 @@ _So, basically there will be two infinite loops running for a micro-service now.
 
 e.g. `http://127.0.0.1:5000/discovery/<service_name>`
 
-OUTPUT: `{ip: "192.168.239.42", port: "8080"}`
+OUTPUT: `{ip: "192.168.233.33", port: "9090"}`
 
 This step is partially dependent on the languages/frameworks(Node.js, php, flask etc) used for writing the micro-services and APIs.
 
@@ -177,6 +177,10 @@ backGroundProc.start()
 /* Function to send health every n seconds */
 var request = require('request');
 setInterval(function(){ 
+
+        // Fetch/compute the Mem usage in %, CPU usage %, Network throughput ratio in %
+        // Active Request ratio in %, Success rate of requests in % and save in variables, health_interval
+        // mem, cpu, nwtp, arr, srr, n respectively (variable names can be as per your convenience)
         req_body = {}
         req_body['ip'] = '192.1.1.1'
         req_body['port'] = '20001'
