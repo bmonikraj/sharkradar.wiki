@@ -19,7 +19,7 @@ The following demonstrates the root folder structure of sharkradar. Major compon
 
 * `/discovery/<service_name>` route sends the `ip and port` of the micro-service instance requested by `service_name` parameter.
 
-3. **sharkradarDbutils.py**
+2. **sharkradarDbutils.py**
 
 * This file contains all the functions required to communicate with database and perform necessary CRUD operations. The available functionalities are:-
 
@@ -31,13 +31,21 @@ The following demonstrates the root folder structure of sharkradar. Major compon
      * **deleteServiceByNameAndIpAndPort(service_name, ip, port)** - Deletes a record by service_name, ip, port
      * **deleteServiceByNameAndTimestampDifferenceWithHealthInterval(service_name)** - Deletes a service record by checking if a client (micro-service instance) fails to send health report regularly or not.
 
-4. Health.py
+3. **Health.py**
 
 * This class implements a static method named `health(req_body)` which takes a json object named `req_body` as its input parameter. Details of the keys of this json object are mentioned in Usage Guide.
-*  When a client (micro-service) makes sends its health report to sharkradar by calling the `health(req_body)` method, 
-  the method decides whether to register, update or unregister the client by applying the following checks:-
+*  When a client (micro-service)  sends its health report to sharkradar by making a **PUT** request to the `health(req_body)` method, the method decides whether to register, update or unregister the client by applying the following checks:-
 
-     * If status sent by the client is "up" and it sent the report before its specified health_interval expires, then the `health(req_body)` method maintains the client's record in db updated.
+     * If status sent by the client is "up" and it sent the report before its specified health_interval expires, then the `health(req_body)` method maintains the client's record in db updated. If the client sends health report for the first time, then a new record is inserted. Else existing record is updated.
      * Else the client will be unregistered from sharkradar and deleted from db.
 
-5. Discovery.py
+4. **Discovery.py**
+*  This class implements a method named `discovery(service_name)` which takes the name of the service as its input parameter.
+*  This method first removes all the micro-service instances which have failed to send health report in their specified health_interval and the difference `(current_timestamp - previous_time_stamp) > health_interval`.
+*  Then it finds the list of all instances of required `service_name`.
+*  It calculates the priority score of each instance based on different weights assigned to different input parameters. A priority based algorithm is used
+*  It then sends a tuple containing the `ip and port` of the instance with **highest score**, e.g ("192.168.233.33", "9090").
+*  If no instance of the requested service_name is found, then this function returns a empty tuple, e.g ("", "")
+
+5. **Main.py**
+* It runs the sharkradar server at a specified ip and port.
