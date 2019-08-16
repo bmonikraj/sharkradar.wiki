@@ -2,7 +2,10 @@ If you're a passionate developer and open-source contributor, if you wish to sug
 
 So what're you waiting for!!! _Let's dive in :D._
 
-The following demonstrates the root folder structure of sharkradar. 
+
+The following demonstrates the root folder structure of **sharkradar**. 
+
+![Root folder structure of sharkradar project](https://drive.google.com/uc?id=14DhyFfvu76VLcDicLD5RvhIPTMZPGiZ-)
 
 
 Major components are:-
