@@ -62,6 +62,7 @@ _So, basically there will be two infinite loops running for a micro-service now.
 
 * _So, just keep sharkradar happy by sending it regular health report of your client :D._
 
+* P.S. If some parameter(s) is/are missed in input json body, then default value of **0.0** will be assumed for **mem_usage, cpu_usage, nw_tput_bw_ratio, req_active_ratio, success_rate**. Rest parameters are strictly required.
 **2. discovery API**
 
 **API ENDPOINT**: `<hostname or ip of sharkradar>:<port of sharkradar>/discovery/<service_name>`
@@ -87,6 +88,8 @@ This step is partially dependent on the languages/frameworks(Node.js, php, flask
 
 1. **Python**
 ```
+#Sample code for using health API of sharkradar
+
 def sendHealth(n):
     """ Function to send health every n seconds """
 
@@ -117,10 +120,19 @@ def sendHealth(n):
 
 backGroundProc = Process(target=sendHealth, args=())
 backGroundProc.start()
+
+#Sample code for using discovery API of  sharkradar
+
+def discover(service_name):
+       import requests
+       r = requests.get(url = "URL of sharkrdar" + "/" + service_name)
+       print(r) #A json object contining ip and port of desired service_name, e.g {ip:"192.168.233.33", port:"9090"}
 ```
 
 2. **PHP**
 ```
+//Sample code for using health API of  sharkradar
+
 <?php
     // $pid is the PID of child
     $pid = pcntl_fork(); //create a child process
@@ -170,12 +182,26 @@ backGroundProc.start()
           sleep(n);//n is the health_interval
      }
 ?>
+
+//Sample code for using discovery API of  sharkradar
+
+<?php 
+   $ch = curl_init();
+   curl_setopt_array(
+   $ch, array(CURLOPT_URL => 'URL of sharkradar'.'/'.service_name, CURLOPT_RETURNTRANSFER => true));
+   $r = curl_exec($ch);
+   echo $r; //A json object contining ip and port of desired service_name, e.g {ip:"192.168.233.33", port:"9090"}
+?>
 ```
 
 3. **NodeJs**
 ```
 /* Function to send health every n seconds */
+
+//Sample code for using health API of sharkradar
+
 var request = require('request');
+
 setInterval(function(){ 
 
         // Fetch/compute the Mem usage in %, CPU usage %, Network throughput ratio in %
@@ -192,8 +218,15 @@ setInterval(function(){
         req_body['req_active_ratio'] = arr.toString()
         req_body['success_rate'] = srr.toString()
         req_body['health_interval'] = n.toString()
-        request.put({url:'URL of sharkradar', form: req_body}, function(err,response,body){ /* ... */ })
+        request.put({url:'URL of sharkradar' , form: req_body}, function(err,response,body){ /* ... */ })
 }, n);
+
+//Sample code for using discovery API of  sharkradar
+
+function discover(service_name){
+       r = request.get({`url:'URL of sharkradar' + '/' + service_name`}, function(err,response,body){ /* ... */ });
+       console.log(r); //A json object contining ip and port of desired service_name, e.g {ip:"192.168.233.33", port:"9090"}
+}
 ```
 
 4. **Java**
