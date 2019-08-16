@@ -39,14 +39,14 @@ Major components are:-
 
 3. **Health.py**
 
-* This class implements a static method named `health(req_body)` which takes a json object named `req_body` as its input parameter. Details of the keys of this json object are mentioned in Usage Guide.
+* This class implements a static method named `health(req_body)` which takes a json object named `req_body` as its input parameter. Details of the keys of this json object are mentioned in [https://github.com/bmonikraj/sharkradar/wiki/Usage-Guide](Usage Guide).
 *  When a client (micro-service)  sends its health report to sharkradar by making a **PUT** request to the `health(req_body)` method, the method decides whether to register, update or unregister the client by applying the following checks:-
 
      * If status sent by the client is "up" and it sent the report before its specified health_interval expires, then the `health(req_body)` method maintains the client's record in db updated. If the client sends health report for the first time, then a new record is inserted. Else existing record is updated.
      * Else the client will be unregistered from sharkradar and deleted from db.
 
 4. **Discovery.py**
-*  This class implements a method named `discovery(service_name)` which takes the name of the service as its input parameter.
+*  This class implements a **GET** method named `discovery(service_name)` which takes the name of the service as its input parameter.
 *  This method first removes all the micro-service instances which have failed to send health report in their specified health_interval and the difference `(current_timestamp - previous_time_stamp) > health_interval`.
 *  Then it finds the list of all instances of required `service_name`.
 *  It calculates the priority score of each instance based on different weights assigned to different input parameters. A priority based algorithm is used
