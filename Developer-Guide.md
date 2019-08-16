@@ -2,7 +2,10 @@ If you're a passionate developer and open-source contributor, if you wish to sug
 
 So what're you waiting for!!! _Let's dive in :D._
 
-The following demonstrates the root folder structure of sharkradar. Major components are:-
+The following demonstrates the root folder structure of sharkradar. 
+
+
+Major components are:-
 * **Controller.py**
 * **Health.py**
 * **Discovery.py**
