@@ -8,7 +8,7 @@ After sharkradar python package is installed successfully, we need to perform th
 
 **1. Setting up sharkradar server**
 
-After sharkradar is installed using `pip install sharkradar`, run  the following command in a CLI.
+After sharkradar is installed using `pip install sharkradar`, run  the following command in a CLI,
 `sharkradar` for default usage.
 Run `sharkradar --help` for custom options, as per your convenience.
 
