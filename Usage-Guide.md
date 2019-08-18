@@ -34,7 +34,7 @@ Usage and implementation of each API is completely described below.
 
 * Your client (micro-services/APIs) should have the flexibility to implement a method to use _health API_ of sharkradar. e.g sendHealth() (see example code implementation below.) 
 
-* Client should send a health report with required _params_ to sharkradar at some decided frequency/time-interval decided by the client itself. Request type is **"PUT"**
+* Client should send a health report with required _params_ to sharkradar at some frequency/time-interval decided by the client itself. Request type is **"PUT"**
 
 * If sharkradar doesn't receive the health report before the threshold time-interval provided by client in previous report is crossed, the client is removed from the list of registered services (_hence won't be considered for discovery_). 
 
